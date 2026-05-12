@@ -11,6 +11,11 @@
         <a href="/" style="color: #007bff; text-decoration: none;">&larr; Terug naar de webshop</a>
     </div>
 
+    @if(session('success'))
+        <div style="background: #d4edda; color: #155724; padding: 10px; border-radius: 5px; margin-bottom: 20px;">
+            {{ session('success') }}
+        </div>
+    @endif
     <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #ddd;">
         <h3>Nieuwe SnackBox aanbieden</h3>
         <form action="{{ route('box.store') }}" method="POST">
