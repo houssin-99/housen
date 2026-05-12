@@ -2,24 +2,33 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Frituur;
+use App\Models\SnackBox;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // 1. Maak een Frituur aan
+        $frituur = Frituur::create([
+            'name' => 'Frituur De Smulpaap',
+            'location' => 'Genk', 
+        ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // 2. Maak een paar SnackBoxen aan voor deze frituur
+        SnackBox::create([
+            'frituur_id' => $frituur->id,
+            'name' => 'Vrijdag Verrassing',
+            'price' => 4.50,
+            'is_reserved' => false,
+        ]);
+
+        SnackBox::create([
+            'frituur_id' => $frituur->id,
+            'name' => 'Studenten Box',
+            'price' => 3.00,
+            'is_reserved' => false,
         ]);
     }
 }
